@@ -41,7 +41,11 @@ export default function AdminAdsConex({ start, end, refresh }: DateRange & { ref
   const metric = (id: keyof AdsConexMetrics, label: string, format: Intl.NumberFormat): AnalyticsColumn<AdsConexSite> => ({
     id, label, numeric: true,
     value: row => row.status === 'ok' ? row.metrics[id] : null,
-    render: row => row.status === 'ok' ? format.format(row.metrics[id]) : '?',
+    render: row => {
+      if (row.status !== 'ok') return '?';
+      const value = row.metrics[id];
+      return value === null ? '—' : format.format(value);
+    },
   });
   const columns: AnalyticsColumn<AdsConexSite>[] = [
     { id: 'site', label: 'Website', value: row => row.site, render: row => <>{row.site}{row.status !== 'ok' && <AnalyticsStatus state={row.status}>{row.status === 'empty'

@@ -55,8 +55,8 @@ async function fetchSite(site: string, range: DateRange, token: string): Promise
         revenue: metric(row.revenue),
         impressions,
         views,
-        cpm: metric(row.cpm),
-        rpm: metric(row.rpm),
+        cpm: row.cpm === null ? null : metric(row.cpm),
+        rpm: row.rpm === null ? null : metric(row.rpm),
       },
     };
   } catch (error) {

@@ -2,8 +2,8 @@ export type AdsConexMetrics = {
   revenue: number;
   impressions: number;
   views: number;
-  cpm: number;
-  rpm: number;
+  cpm: number | null;
+  rpm: number | null;
 };
 
 export type AdsConexSite =

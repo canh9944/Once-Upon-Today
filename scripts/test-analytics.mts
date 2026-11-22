@@ -119,6 +119,11 @@ globalThis.fetch = async (input) => {
   adsConexHosts.add(site);
   if (site === "lifestories-de.danhngon.pro")
     return new Response(null, { status: 502 });
+  if (site === "lifestories-esp.danhngon.pro")
+    return Response.json({
+      code: "1",
+      data: [{ site, revenue: "0.00", views: "0", impressions: "0", cpm: null, rpm: null }],
+    });
   return Response.json({
     code: "1",
     data:
@@ -160,6 +165,14 @@ try {
     "error",
   );
   assert.equal(report.sites[1].status, "empty");
+  assert.deepEqual(
+    report.sites.find((row: { site: string }) => row.site === "lifestories-esp.danhngon.pro"),
+    {
+      site: "lifestories-esp.danhngon.pro",
+      status: "ok",
+      metrics: { revenue: 0, views: 0, impressions: 0, cpm: null, rpm: null },
+    },
+  );
   assert.ok(!JSON.stringify(report).includes(process.env.ADSCONEX_API_TOKEN));
 } finally {
   delete process.env.ADSCONEX_API_TOKEN;
