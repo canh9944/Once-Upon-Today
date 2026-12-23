@@ -1,0 +1,25 @@
+{
+	"name": "private-mail",
+	"private": true,
+	"type": "module",
+	"dependencies": {
+		"hono": "^5.0.5",
+		"postal-mime": "^4.3.0"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.12",
+		"@cloudflare/workers-types": "^5.20261217.1",
+		"typescript": "^5.9.3",
+		"wrangler": "^4.177.0"
+	},
+	"scripts": {
+		"dev": "wrangler dev --local",
+		"test": "node --experimental-strip-types --test tests/mail.mts",
+		"typecheck": "tsc",
+		"lint": "biome lint src tests",
+		"migrate:local": "wrangler d1 migrations apply DB --local",
+		"migrate:remote": "wrangler d1 migrations apply DB --remote",
+		"deploy": "wrangler deploy --keep-vars",
+		"secret": "wrangler secret put ADMIN_API_KEY"
+	}
+}
