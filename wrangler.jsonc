@@ -1,21 +1,46 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "once-upon-today",
-  "main": ".open-next/worker.js",
-  "compatibility_date": "2026-11-01",
-  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
-  "workers_dev": true,
-  "keep_vars": true,
-  "routes": [{ "pattern": "onceupontoday.site", "custom_domain": true }],
-  "vars": { "APP_URL": "https://onceupontoday.site/", "READ_ONLY": "false" },
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "once-upon-today",
-      "database_id": "e7a5d557-2db2-4710-82a8-512249efbba2",
-      "migrations_dir": "database/migrations"
-    }
-  ],
-  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "once-upon-a-time" }]
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "once-upon-today",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2026-11-01",
+	"compatibility_flags": [
+		"nodejs_compat",
+		"global_fetch_strictly_public"
+	],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"workers_dev": true,
+	"keep_vars": true,
+	"routes": [
+		{
+			"pattern": "onceupontoday.site",
+			"custom_domain": true
+		}
+	],
+	"vars": {
+		"APP_URL": "https://onceupontoday.site/",
+		"READ_ONLY": "false"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "once-upon-today",
+			"database_id": "e7a5d557-2db2-4710-82a8-512249efbba2",
+			"migrations_dir": "database/migrations"
+		},
+		{
+			"binding": "onceupontoday_mail_db",
+			"database_name": "onceupontoday-mail-db",
+			"database_id": "52ce0411-9e42-4656-829e-29366699de02",
+			"remote": true
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "MEDIA",
+			"bucket_name": "once-upon-a-time"
+		}
+	]
 }
